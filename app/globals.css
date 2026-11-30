@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111;
+  --color-cr: #fbf7f1;
+  --color-ca: #c47f3e;
+  --color-te: #2f8f83;
+  --color-sa: #f2d9b8;
+  --color-re: #e5322d;
+  --color-br: #4b2a1d;
+  --color-ln: #e8e2da;
+  --color-gr: #777;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-cr text-ink font-medium text-[17px]; }
+  button { cursor: pointer; }
+  h1, h2, h3 { font-weight: 900; line-height: 1.05; }
+  h1 { font-size: clamp(40px, 7vw, 88px); }
+  h2 { font-size: clamp(30px, 4vw, 52px); margin-bottom: 20px; }
+}
+
+@layer components {
+  .btn { @apply bg-ink text-white px-7 py-3.5 rounded-full font-bold transition duration-200 hover:-translate-y-0.5 hover:bg-br inline-block; }
+  .btn-c { @apply bg-ca text-ink hover:bg-ca; }
+  .btn-o { @apply bg-transparent border-2 border-ink text-ink hover:bg-transparent; }
+  .wrap { @apply px-[5vw] py-12 max-w-[1300px] mx-auto; }
+  .grid-auto { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .card { @apply bg-white border border-ln rounded-[28px] p-[22px]; }
+  .art { @apply h-[150px] rounded-[20px] grid place-items-center text-[76px] bg-sa mb-3.5; }
+  .lock { @apply inline-block bg-sa text-br px-3.5 py-1.5 rounded-full text-sm font-bold; }
+  .opt { @apply flex gap-2.5 items-center px-[18px] py-3.5 border-2 border-ln rounded-[18px] mb-2.5 bg-white cursor-pointer has-[:checked]:border-ca has-[:checked]:bg-[#fff7ee]; }
+  .field { @apply w-full p-3.5 rounded-[14px] border-2 border-ln mt-1.5 mb-3.5; font: inherit; }
+  .stamps { @apply flex gap-3 flex-wrap; }
+  .stamps i { @apply w-16 h-16 rounded-full border-4 border-ca grid place-items-center not-italic font-black text-white; }
+  .stamps i.on { @apply bg-ca; }
+  .tab { @apply px-[18px] py-2 rounded-full bg-sa mr-1.5 mb-3 font-bold; }
+  .tab.on { @apply bg-ca; }
+  .step { @apply flex gap-3.5 items-center py-2.5 text-gr; }
+  .step b { @apply w-[34px] h-[34px] rounded-full bg-ln grid place-items-center text-white; }
+  .step.on { @apply text-ink font-bold; }
+  .step.on b { @apply bg-ca; }
+  .step.dn b { @apply bg-te; }
+  .vid { @apply w-full aspect-[16/10] rounded-3xl bg-ink grid place-items-center text-white text-center object-cover; }
+}
+
+/* ---- animations ---- */
+.tape {
+  background: repeating-linear-gradient(135deg, #111 0 20px, #fff 20px 40px);
+  background-size: 57px 57px; animation: tp 1.5s linear infinite; padding: 60px 5vw;
+}
+@keyframes tp { to { background-position: 57px 0; } }
+.doodle { background: radial-gradient(circle, #0001 2px, transparent 3px) 0 0 / 34px 34px; }
+
+.stage { position: relative; width: 200px; height: 300px; }
+.cup { position: absolute; bottom: 0; left: 40px; width: 120px; height: 130px; border: 5px solid #111; border-top: 0; border-radius: 0 0 50px 50px; overflow: hidden; background: #fff; }
+.cup:after { content: ""; position: absolute; right: -42px; top: 20px; width: 34px; height: 50px; border: 5px solid #111; border-radius: 0 30px 30px 0; }
+.cof { position: absolute; bottom: 0; width: 100%; height: 0; background: var(--color-br); animation: fill 3s .3s forwards; }
+@keyframes fill { to { height: 82%; } }
+.ck { position: absolute; left: 55px; top: -40px; font-size: 80px; opacity: 0; animation: drop 1s 3.4s cubic-bezier(.5, 1.6, .5, 1) forwards; }
+@keyframes drop { from { opacity: 1; transform: translateY(-120px); } to { opacity: 1; transform: translateY(110px); } }
+.sauce { position: absolute; left: 92px; top: 152px; width: 16px; height: 0; background: #3b1d12; border-radius: 0 0 12px 12px; animation: sd 1.2s 4.4s forwards; }
+@keyframes sd { to { height: 70px; } }
+.steam { position: absolute; bottom: 140px; left: 75px; display: flex; gap: 12px; opacity: 0; animation: fi 1s 3s forwards; }
+.steam i { width: 8px; height: 50px; border-radius: 9px; background: #0002; animation: sw 2s infinite; }
+.steam i:nth-child(2) { animation-delay: .4s; }
+@keyframes sw { 50% { transform: translateY(-14px) scaleY(1.3); opacity: .3; } }
+.late { opacity: 0; animation: fi 1s 5.6s forwards; }
+@keyframes fi { to { opacity: 1; } }
+
+.bob { animation: bob 1.4s infinite; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
+.bell { font-size: 120px; animation: rg .5s infinite alternate; transform-origin: top; }
+@keyframes rg { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+.cf { position: absolute; top: -20px; width: 10px; height: 16px; animation: fl linear forwards; }
+@keyframes fl { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+
+.confetti { position:absolute; top:-14px; width:8px; height:14px; border-radius:2px; animation:fall linear both; }
+@keyframes fall { to { transform:translateY(420px) rotate(720deg); opacity:0; } }
+
+.pop  { animation:pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes pop  { from { transform:scale(.7); opacity:0; } }
+
+.rise { animation:rise .6s ease both; }
+@keyframes rise { from { transform:translateY(16px); opacity:0; } }
+
+.bar  { animation:grow 1s ease-out both; transform-origin:left; }
+@keyframes grow { from { transform:scaleX(0); } }
+
+@media (prefers-reduced-motion:reduce) { .confetti,.pop,.rise,.bar { animation:none; } }
