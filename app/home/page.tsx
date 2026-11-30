@@ -19,7 +19,7 @@ export default function Home() {
       <section className="relative min-h-[88vh] overflow-hidden grid items-end">
         <video
           className="absolute inset-0 size-full object-cover"
-          src="/videos/hero.mp4"
+          src="/videos/Hero.mp4"
           poster="/videos/hero.jpg"
           autoPlay muted loop playsInline preload="metadata"
         />
